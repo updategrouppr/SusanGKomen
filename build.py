@@ -111,7 +111,8 @@ FOOTER = f'''</main>
     <div><h4>Organización</h4><ul>
       <li><a href="nosotros.html">Sobre nosotros</a></li>
       <li><a href="nosotros.html#impacto">Nuestro impacto</a></li>
-      <li><a href="nosotros.html#equipo">Junta y personal</a></li>
+      <li><a href="nosotros.html#equipo">Junta de Directores</a></li>
+      <li><a href="nosotros.html#personal">Personal Administrativo</a></li>
       <li><a href="index.html#noticias">Noticias</a></li>
       <li><a href="contacto.html">Contáctanos</a></li></ul></div>
     <div><h4>Recursos</h4><ul>
@@ -200,7 +201,7 @@ home = f'''
   <div>
     <p class="kicker reveal">Puerto Rico · Desde 2003</p>
     <h1 class="reveal reveal-d1"><span class="line">Contigo,</span><span class="line">hacia <span class="accent">adelante.</span></span></h1>
-    <p class="lead reveal reveal-d2">Educación, cernimiento, ayuda para tratamiento y apoyo para sobrevivientes en los 78 municipios. Nadie debería enfrentar el cáncer de seno sola.</p>
+    <p class="lead reveal reveal-d2">Educamos y te ayudamos en todo el proceso. Ofrecemos ayuda en pruebas de cernimiento y pruebas diagnósticas, ayuda financiera para tratamiento y apoyo para los efectos secundarios del diagnóstico de cáncer de seno. Atendemos en los 78 municipios de Puerto Rico. Nadie debería enfrentar un diagnóstico de cáncer de seno sola.</p>
     <div class="btn-row reveal reveal-d3">
       <a class="btn" href="ayuda.html">Busca ayuda cerca de ti {{{{i:arrow}}}}</a>
       <a class="btn btn--ghost" href="{{{{DONAR}}}}" target="_blank" rel="noopener">Haz tu donación</a>
@@ -214,12 +215,12 @@ home = f'''
 </div></section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee__track">
-  {"".join(f'<span class="marquee__item">{t}{{{{i:ribbon}}}}</span>' for t in ["Tu apoyo nos mueve", "Detección temprana salva vidas", "78 municipios", "Humano. Claro. Activo.", "En cada paso, juntos por ti"] * 2)}
+  {"".join(f'<span class="marquee__item">{t}<img class="lazo" src="img/site/lazo-komen.png" alt="" width="224" height="255"></span>' for t in ["Tu apoyo nos mueve", "Detección temprana salva vidas", "78 municipios", "Humano. Claro. Activo.", "En cada paso, juntos por ti"] * 2)}
 </div></div>
 
 <section class="section mapsec" id="mapa"><div class="wrap">
   <div class="mapsec__head">
-    <div><p class="kicker">Presentes en toda la Isla</p><h2>Puerto Rico, pintado de rosa.</h2></div>
+    <div><p class="kicker">Presentes en toda la Isla</p><h2>Puerto Rico se pinta de rosa.</h2></div>
     <div class="mapcount" aria-live="off"><b id="muni-count">0</b><span>de 78 municipios</span></div>
   </div>
   <div class="mapwrap">{PRMAP}</div>
@@ -232,15 +233,15 @@ home = f'''
 <section class="section"><div class="wrap">
   <div class="shead reveal"><div><p class="kicker">¿Cómo te ayudamos hoy?</p><h2>Empieza por aquí.</h2></div></div>
   <div class="paths">
-    <a class="path path--featured reveal" href="ayuda.html"><span class="path__icon">{{{{i:search}}}}</span><h3>Necesito ayuda</h3><p>Mamografías, diagnóstico y asistencia para tratamiento sin costo, según tu municipio.</p><span class="link-arrow">Buscar servicios {{{{i:arrow}}}}</span></a>
-    <a class="path reveal reveal-d1" href="cancer-de-seno.html"><span class="path__icon">{{{{i:book}}}}</span><h3>Quiero aprender</h3><p>Señales de alerta, factores de riesgo y qué preguntarle a tu médico.</p><span class="link-arrow">Educación {{{{i:arrow}}}}</span></a>
-    <a class="path reveal reveal-d2" href="involucrate.html#voluntarios"><span class="path__icon">{{{{i:hands}}}}</span><h3>Quiero ayudar</h3><p>Únete a la familia de voluntarios Komen en educación, eventos y comunidad.</p><span class="link-arrow">Ser voluntario {{{{i:arrow}}}}</span></a>
-    <a class="path reveal reveal-d3" href="sobrevivientes.html"><span class="path__icon">{{{{i:heart}}}}</span><h3>Soy sobreviviente</h3><p>Recursos para cada etapa: diagnóstico, tratamiento, sobrevivencia y familia.</p><span class="link-arrow">Ver recursos {{{{i:arrow}}}}</span></a>
+    <a class="path reveal" href="cancer-de-seno.html"><span class="path__icon">{{{{i:book}}}}</span><h3>Quiero aprender</h3><p>Señales de alerta, factores de riesgo y qué preguntarle a tu médico.</p><span class="link-arrow">Educación {{{{i:arrow}}}}</span></a>
+    <a class="path path--featured reveal reveal-d1" href="ayuda.html"><span class="path__icon">{{{{i:search}}}}</span><h3>Necesito ayuda</h3><p>Mamografías, diagnóstico y asistencia para tratamiento sin costo, según tu municipio.</p><span class="link-arrow">Buscar servicios {{{{i:arrow}}}}</span></a>
+    <a class="path reveal reveal-d2" href="sobrevivientes.html"><span class="path__icon">{{{{i:heart}}}}</span><h3>Soy sobreviviente</h3><p>Recursos para cada etapa: diagnóstico, tratamiento, sobrevivencia y familia.</p><span class="link-arrow">Ver recursos {{{{i:arrow}}}}</span></a>
+    <a class="path reveal reveal-d3" href="involucrate.html#voluntarios"><span class="path__icon">{{{{i:hands}}}}</span><h3>Quiero ayudar</h3><p>Únete a la familia de voluntarios Komen en educación, eventos y comunidad.</p><span class="link-arrow">Ser voluntario {{{{i:arrow}}}}</span></a>
   </div>
 </div></section>
 
 <section class="section section--negro" id="impacto"><div class="wrap">
-  <div class="shead reveal"><div><p class="kicker">Nuestro impacto</p><h2>Lo que logramos juntos.</h2><p class="lead">Cada inscripción, camiseta y donación se convierte en servicios para personas reales en nuestra Isla.</p></div>
+  <div class="shead reveal"><div><p class="kicker">Nuestro impacto</p><h2>Lo que logramos juntos.</h2><p class="lead">Cada inscripción, camisa y cada donativo se convierte en servicios para personas reales en nuestra Isla.</p></div>
   <a class="link-arrow" href="nosotros.html#impacto">Conoce más {{{{i:arrow}}}}</a></div>
   <div class="stats">
     <div class="stat reveal"><div class="stat__num"><span data-count="206">206</span></div><div class="stat__label">proyectos de impacto comunitario financiados desde 2010</div></div>
@@ -255,7 +256,7 @@ home = f'''
 <section class="section"><div class="wrap">
   <div class="split reveal">
     <div class="split__a"><span class="tag">Campaña</span><h2>Tu apoyo<br>nos mueve.</h2><div class="btn-row"><a class="btn btn--white" href="{{{{DONAR}}}}" target="_blank" rel="noopener">Dona ahora {{{{i:arrow}}}}</a></div>{{{{rings::#ffffff:#ffffff}}}}</div>
-    <div class="split__b"><span class="tag">Por qué importa</span><h3>El cáncer de seno es el cáncer más diagnosticado en la Isla.</h3><p>Tu donación financia mamografías, biopsias, quimioterapia, transportación y grupos de apoyo a través de organizaciones aliadas en todo Puerto Rico.</p><a class="link-arrow" href="involucrate.html">Otras formas de apoyar {{{{i:arrow}}}}</a></div>
+    <div class="split__b"><span class="tag">Por qué importa</span><h3>El cáncer de seno es el cáncer más diagnosticado en la mujer en Puerto Rico.</h3><p>Tu donativo se transforma en mamografías libres de costo, asistencia financiera para pruebas diagnósticas, ayuda parcial o total en tratamiento activo de cáncer de seno y un programa de apoyo para el manejo de efectos secundarios durante y después del tratamiento de cáncer de seno.</p><a class="link-arrow" href="involucrate.html">Otras formas de apoyar {{{{i:arrow}}}}</a></div>
   </div>
 </div></section>
 
@@ -265,14 +266,14 @@ home = f'''
     <a class="card reveal" href="eventos.html#race"><div class="card__media"><img src="img/photos/r25-aerea.jpg" alt="Vista aérea de la avenida llena de participantes del Race for the Cure" loading="lazy"></div>
       <div class="card__body"><span class="chip">{{{{i:run}}}}Gracias por correr con nosotras</span><h3>Race for the Cure® 2026</h3><p>“En cada paso, juntos por ti.” Miles celebramos a las sobrevivientes en el Coliseo José Miguel Agrelot.</p><span class="link-arrow">Ver resultados {{{{i:arrow}}}}</span></div></a>
     <a class="card reveal reveal-d1" href="eventos.html#pinkday"><div class="card__media"><img src="img/photos/pinkday-guardia.jpg" alt="Grupo con camisetas del Pink Day" loading="lazy"></div>
-      <div class="card__body"><span class="chip">{{{{i:ribbon}}}}Empresas y escuelas</span><h3>Pink Day</h3><p>Tu oficina, escuela o agencia se viste de rosa por un día para educar y recaudar fondos.</p><span class="link-arrow">Únete al Pink Day {{{{i:arrow}}}}</span></div></a>
+      <div class="card__body"><span class="chip">{{{{i:ribbon}}}}Empresas y escuelas</span><h3>Pink Day</h3><p>Tu oficina, escuela o agencia se viste de rosa para educar y recaudar fondos.</p><span class="link-arrow">Únete al Pink Day {{{{i:arrow}}}}</span></div></a>
     <a class="card reveal reveal-d2" href="eventos.html#gala"><div class="card__media"><img src="img/photos/gala26-escalera.jpg" alt="Entrada decorada de la Pink Gala 2026" loading="lazy"></div>
       <div class="card__body"><span class="chip">{{{{i:gift}}}}Gala anual</span><h3>Pink Gala</h3><p>Nuestra noche más elegante del año. En 2026 viajamos a “Las Mil y Una Noches”.</p><span class="link-arrow">Ver memorias {{{{i:arrow}}}}</span></div></a>
   </div>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="shead reveal"><div><p class="kicker">Momentos</p><h2>Una isla vestida de rosa.</h2><p class="lead">Fotos de nuestra comunidad en el Race for the Cure, el Pink Day y la Pink Gala. Toca cualquier foto para verla en grande.</p></div>
+  <div class="shead reveal"><div><p class="kicker">Momentos</p><h2>¡Puerto Rico se viste de rosa!</h2><p class="lead">Fotos de nuestra comunidad en el Race for the Cure, el Pink Day y la Pink Gala. Toca cualquier foto para verla en grande.</p></div>
   <a class="link-arrow" href="{FB}" target="_blank" rel="noopener">Más en Facebook {{{{i:arrow}}}}</a></div>
   <div class="reveal">{home_gallery}</div>
 </div></section>
@@ -288,7 +289,8 @@ home = f'''
 </div></section>
 
 <section class="section" id="noticias"><div class="wrap">
-  <div class="shead reveal"><div><p class="kicker">Últimas noticias</p><h2>Lo nuevo en Komen PR.</h2></div></div>
+  <div class="shead reveal"><div><p class="kicker">Últimas noticias</p><h2>Lo nuevo en Komen PR.</h2><p class="lead">Sigue nuestras noticias al día en Facebook e Instagram.</p></div>
+  <div class="btn-row"><a class="btn btn--sm" href="{FB}" target="_blank" rel="noopener">{{{{i:fb}}}}Facebook</a><a class="btn btn--sm btn--ghost" href="{IG}" target="_blank" rel="noopener">{{{{i:ig}}}}Instagram</a></div></div>
   <div class="news">
     <a class="news__main reveal" href="https://komenpr.org/race-for-the-cure-de-susan-g-komen-puerto-rico-en-cada-paso-juntos-por-ti/" target="_blank" rel="noopener">
       {{{{rings::#C70772:#E776AD}}}}
@@ -299,7 +301,7 @@ home = f'''
     </a>
     <div class="news__side">
       <a class="card reveal reveal-d1" href="{{{{RESULTADOS}}}}" target="_blank" rel="noopener"><div class="card__body"><span class="chip chip--dark">{{{{i:run}}}}Resultados</span><h3>Busca tu tiempo del Race for the Cure</h3><p>Consulta los resultados oficiales de la carrera.</p><span class="link-arrow">Ver resultados {{{{i:arrow}}}}</span></div></a>
-      <a class="card reveal reveal-d2" href="{{{{TIENDA}}}}" target="_blank" rel="noopener"><div class="card__body"><span class="chip">{{{{i:bag}}}}Tienda</span><h3>Lleva el rosa contigo</h3><p>Cada compra en la tienda online apoya nuestros programas.</p><span class="link-arrow">Ir a la tienda {{{{i:arrow}}}}</span></div></a>
+      <a class="card reveal reveal-d2" href="{{{{TIENDA}}}}" target="_blank" rel="noopener"><div class="card__body"><span class="chip">{{{{i:bag}}}}Tienda</span><h3>Lleva el rosa contigo</h3><p>Cada compra en la tienda online apoya nuestros Programas de Ayudas Komen.</p><span class="link-arrow">Ir a la tienda {{{{i:arrow}}}}</span></div></a>
     </div>
   </div>
 </div></section>
@@ -307,7 +309,7 @@ home = f'''
 <section class="section section--tight"><div class="wrap">
   <div class="cta-band reveal">
     {{{{rings::#C70772:#E776AD}}}}
-    <div><p class="kicker">Boletín</p><h2>Mantente informada.</h2><p>Recibe fechas de eventos, clínicas de mamografías y noticias de Komen Puerto Rico.</p></div>
+    <div><p class="kicker">Boletín</p><h2>Regístrate y sé parte de nuestra comunidad.</h2><p>Recibe fechas de eventos, clínicas de mamografías y noticias de Komen Puerto Rico.</p></div>
     <div><form class="form-inline" data-demo><label for="nl-email" class="skip">Tu email</label><input id="nl-email" type="email" required placeholder="Tu email" autocomplete="email"><button class="btn" type="submit">Suscribirme</button></form><p class="form-note">Sin spam. Puedes darte de baja cuando quieras.</p></div>
   </div>
 </div></section>
@@ -384,7 +386,7 @@ nosotros = f'''
     <div class="person"><b>Dra. Noelani González</b><span>Directora</span></div>
     <div class="person"><b>Dra. Elba Torres Matundan</b><span>Directora</span></div>
   </div>
-  <div class="shead reveal" style="margin-top:72px"><div><h2>Personal.</h2></div></div>
+  <div class="shead reveal" id="personal" style="margin-top:72px;scroll-margin-top:110px"><div><h2>Personal Administrativo.</h2></div></div>
   <div class="people reveal">
     <div class="person"><b>Lynnette Rodríguez</b><span>Directora Ejecutiva y Coordinadora de los Programas de Ayuda</span><br><a href="mailto:lrodriguez@komenpr.org">lrodriguez@komenpr.org</a></div>
     <div class="person"><b>Carlos Montañez</b><span>Coordinador de Voluntarios y Pink Day</span><br><a href="mailto:pinkday@komenpr.org">pinkday@komenpr.org</a></div>

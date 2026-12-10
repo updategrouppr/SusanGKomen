@@ -277,7 +277,7 @@ a.card:hover .card__media img { transform: scale(1.04); }
 
 /* Newsletter / CTA band */
 .cta-band { border-radius: 28px; background: var(--negro); color: #fff; padding: clamp(36px, 6vw, 80px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
-.cta-band h2 { color: #fff; margin: 0; }
+.cta-band h2 { color: #fff; margin: 0; font-size: clamp(30px, 3.6vw, 48px); }
 .cta-band p { color: #C9C9D1; }
 .cta-band .rings { width: 520px; left: -200px; bottom: -300px; opacity: .35; }
 .cta-band > * { position: relative; z-index: 2; }
@@ -548,3 +548,6 @@ a.info:hover { border-color: var(--accion); }
   .mapsec__head { margin-bottom: 12px; }
   .mapcount b { font-size: 64px; }
 }
+
+/* Lazo Komen en la franja rosada */
+.marquee__item .lazo { width: auto; height: 30px; opacity: .95; flex: none; }
