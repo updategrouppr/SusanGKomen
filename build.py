@@ -785,6 +785,21 @@ gala = f'''
 '''
 page("gala.html", "Pink Gala", "Pink Gala de Susan G. Komen Puerto Rico: compra tu boleto para la noche más elegante del año. El 100% de los fondos se queda en Puerto Rico.", gala)
 
+# ---------- GRACIAS (Stripe redirige aquí después del pago) ----------
+gracias = f'''
+<section class="section section--negro tickets" style="min-height:70vh;display:flex;align-items:center"><div class="wrap">
+  {{{{rings:tickets__rings:#C70772:#E776AD}}}}
+  <div class="tickets__head">
+    <p class="kicker">{GALA_EDICION}</p>
+    <h2>¡Gracias! Tu boleto está confirmado.</h2>
+    <p class="lead">Recibirás un recibo por email. El equipo de Susan G. Komen Puerto Rico te contactará con los detalles de la noche. Tu aporte se convierte en mamografías, tratamiento y apoyo para pacientes en toda la Isla.</p>
+    <div class="btn-row" style="margin-top:28px"><a class="btn" href="gala.html">Volver a la Pink Gala {{{{i:arrow}}}}</a><a class="btn btn--ghost-white" href="index.html">Ir al inicio</a></div>
+    <p class="tickets__help">¿Preguntas sobre tu compra? Escríbenos a <a href="mailto:info@komenpr.org">info@komenpr.org</a> o llama al <a href="tel:+17877519096">787-751-9096</a>.</p>
+  </div>
+</div></section>
+'''
+page("gracias.html", "Gracias", "Gracias por tu compra para la Pink Gala de Susan G. Komen Puerto Rico.", gracias)
+
 
 # =====================================================================
 # INVOLÚCRATE (donar + voluntarios + banderas)
