@@ -227,5 +227,42 @@
     });
   }
 
+  // Orden de boletos de la Pink Gala (interfaz; el cobro lo hará Stripe)
+  var co = $("#orden");
+  if (co) {
+    var precio = +co.dataset.precio, qtyEl = $("#qty", co), qty = 1;
+    var radios = $$('input[name="tipo"]', co), minus = $('[data-step="-1"]', co), plus = $('[data-step="1"]', co);
+    var fmt = function (n) { return "$" + n.toLocaleString("en-US"); };
+    function tipo() { return radios.filter(function (r) { return r.checked; })[0].value; }
+    function update() {
+      var t = tipo(), max = t === "mesa" ? 5 : 10, unit = t === "mesa" ? precio * 10 : precio;
+      qty = Math.max(1, Math.min(max, qty));
+      qtyEl.textContent = qty; minus.disabled = qty <= 1; plus.disabled = qty >= max;
+      $("#qty-label", co).textContent = t === "mesa" ? "Cantidad de mesas" : "Cantidad de boletos";
+      var name = t === "mesa" ? (qty === 1 ? "Mesa de 10" : "Mesas de 10") : (qty === 1 ? "Boleto individual" : "Boletos individuales");
+      $("#sum-label", co).textContent = qty + " × " + name;
+      $("#sum-sub", co).textContent = fmt(unit * qty);
+      $("#sum-total", co).textContent = fmt(unit * qty);
+      var body = "Hola, quiero reservar para la " + co.dataset.edicion + ": " + qty + " × " + name + " (total " + fmt(unit * qty) + ").";
+      $("#sum-mail", co).href = "mailto:info@komenpr.org?subject=" + encodeURIComponent("Reserva " + co.dataset.edicion) + "&body=" + encodeURIComponent(body);
+      $(".checkout__msg", co).hidden = true;
+    }
+    radios.forEach(function (r) { r.addEventListener("change", function () { qty = 1; update(); }); });
+    minus.addEventListener("click", function () { qty--; update(); });
+    plus.addEventListener("click", function () { qty++; update(); });
+    $$("[data-pick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        radios.forEach(function (r) { r.checked = r.value === b.dataset.pick; });
+        qty = 1; update();
+      });
+    });
+    $(".checkout__pay", co).addEventListener("click", function () {
+      var link = tipo() === "mesa" ? co.dataset.linkMesa : co.dataset.linkBoleto;
+      if (link) { window.open(link, "_blank", "noopener"); return; }
+      $(".checkout__msg", co).hidden = false;
+    });
+    update();
+  }
+
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 })();

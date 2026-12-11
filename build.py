@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Arma las páginas del sitio: header + contenido + footer.
 Uso: python3 build.py   (escribe los .html en esta carpeta)"""
-import json, os, re
+import json, os, re, time
+ASSET_V = time.strftime("%Y%m%d%H%M")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -163,13 +164,13 @@ def page(fname, title, desc, body, scripts=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/styles.css?v={ASSET_V}">
 </head>
 <body>
 {header(fname)}
 {body}
 {FOOTER}
-{scripts}<script src="assets/js/main.js"></script>
+{scripts}<script src="assets/js/main.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''
@@ -317,7 +318,7 @@ home = f'''
   </div>
 </div></section>
 '''
-page("index.html", "Inicio", "Susan G. Komen Puerto Rico: educación, cernimiento, ayuda para tratamiento y apoyo a sobrevivientes de cáncer de seno en los 78 municipios. El 100% de los fondos se queda en Puerto Rico.", home, scripts='<script src="data/servicios.js"></script>\n')
+page("index.html", "Inicio", "Susan G. Komen Puerto Rico: educación, cernimiento, ayuda para tratamiento y apoyo a sobrevivientes de cáncer de seno en los 78 municipios. El 100% de los fondos se queda en Puerto Rico.", home, scripts=f'<script src="data/servicios.js?v={ASSET_V}"></script>\n')
 
 # =====================================================================
 # NOSOTROS
@@ -525,7 +526,7 @@ ayuda = f'''
     </ul></div>
 </div></section>
 '''
-page("ayuda.html", "Busca ayuda", "Encuentra mamografías, diagnóstico, asistencia para tratamiento y grupos de apoyo libres de costo en tu municipio, financiados por Susan G. Komen Puerto Rico.", ayuda, scripts='<script src="data/servicios.js"></script>\n')
+page("ayuda.html", "Busca ayuda", "Encuentra mamografías, diagnóstico, asistencia para tratamiento y grupos de apoyo libres de costo en tu municipio, financiados por Susan G. Komen Puerto Rico.", ayuda, scripts=f'<script src="data/servicios.js?v={ASSET_V}"></script>\n')
 
 # =====================================================================
 # SOBREVIVIENTES
@@ -754,7 +755,7 @@ gala = f'''
         <li>Alfombra rosa, cena y entretenimiento</li>
         <li>Tu aporte apoya pacientes en Puerto Rico</li>
       </ul>
-      <a class="btn ticket__btn" {gala_buy(GALA_LINK_BOLETO, "Boletos Pink Gala")}>Comprar boleto {{{{i:arrow}}}}</a>
+      <a class="btn ticket__btn" href="#orden" data-pick="boleto">Comprar boleto {{{{i:arrow}}}}</a>
     </article>
     <article class="ticket ticket--featured reveal reveal-d1">
       <span class="chip chip--dark">{{{{i:users}}}}Mesa completa</span>
@@ -764,11 +765,33 @@ gala = f'''
         <li>Ideal para empresas, familias y grupos</li>
         <li>Reconocimiento como mesa auspiciadora</li>
       </ul>
-      <a class="btn btn--white ticket__btn" {gala_buy(GALA_LINK_MESA, "Mesa Pink Gala")}>Reservar mesa {{{{i:arrow}}}}</a>
+      <a class="btn btn--white ticket__btn" href="#orden" data-pick="mesa">Reservar mesa {{{{i:arrow}}}}</a>
     </article>
   </div>
+  <div class="checkout reveal" id="orden" data-precio="{GALA_PRECIO}" data-link-boleto="{GALA_LINK_BOLETO}" data-link-mesa="{GALA_LINK_MESA}" data-edicion="{GALA_EDICION}">
+    <div class="checkout__main">
+      <p class="kicker">Paso 1 · Tu orden</p>
+      <h3>¿Qué quieres comprar?</h3>
+      <div class="opts" role="radiogroup" aria-label="Tipo de boleto">
+        <label class="opt"><input type="radio" name="tipo" value="boleto" checked><span class="opt__box"><b>Boleto individual</b><small>${GALA_PRECIO:,} por persona</small></span></label>
+        <label class="opt"><input type="radio" name="tipo" value="mesa"><span class="opt__box"><b>Mesa de 10 personas</b><small>${mesa:,} por mesa</small></span></label>
+      </div>
+      <div class="qty">
+        <span id="qty-label">Cantidad de boletos</span>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Quitar uno">−</button><output id="qty" aria-live="polite">1</output><button type="button" data-step="1" aria-label="Añadir uno">+</button></div>
+      </div>
+    </div>
+    <div class="checkout__sum">
+      <p class="kicker">Paso 2 · Pago</p>
+      <div class="sumrow"><span id="sum-label">1 × Boleto individual</span><span id="sum-sub">${GALA_PRECIO:,}</span></div>
+      <div class="sumrow sumrow--total"><span>Total</span><b id="sum-total">${GALA_PRECIO:,}</b></div>
+      <button class="btn checkout__pay" type="button">{{{{i:shield}}}}Continuar al pago seguro</button>
+      <p class="checkout__msg" role="status" hidden>El pago en línea estará disponible muy pronto. Mientras tanto, <a id="sum-mail" href="mailto:info@komenpr.org">reserva por email</a> y el equipo de Komen te contactará.</p>
+      <div class="paylogos" aria-label="Métodos de pago aceptados"><span>Visa</span><span>Mastercard</span><span>American Express</span><span>Apple Pay</span><span>Google Pay</span></div>
+    </div>
+  </div>
   <div class="secure reveal">
-    {{{{i:shield}}}}<p><b>Pago seguro.</b> Aceptamos tarjetas de crédito y débito, Apple Pay y Google Pay. Los datos de tu tarjeta se procesan en una página de pago protegida; Susan G. Komen Puerto Rico nunca los ve ni los guarda.</p>
+    {{{{i:shield}}}}<p><b>Pago seguro.</b> Podrás pagar con tarjeta de crédito o débito, Apple Pay o Google Pay. El pago se procesa en una página protegida de Stripe; Susan G. Komen Puerto Rico nunca ve ni guarda los datos de tu tarjeta.</p>
   </div>
   <p class="tickets__help">¿Auspicios, preguntas o boletos para un grupo grande? Escríbenos a <a href="mailto:info@komenpr.org">info@komenpr.org</a> o llama al <a href="tel:+17877519096">787-751-9096</a>.</p>
 </div></section>
