@@ -60,11 +60,14 @@ def expand(html):
     return html
 
 NAV = [("nosotros.html", "Nosotros"), ("cancer-de-seno.html", "Cáncer de seno"), ("ayuda.html", "Busca ayuda"),
-       ("sobrevivientes.html", "Sobrevivientes"), ("eventos.html", "Eventos"), ("involucrate.html", "Involúcrate"),
-       ("contacto.html", "Contacto")]
+       ("sobrevivientes.html", "Sobrevivientes"), ("involucrate.html", "Involúcrate"), ("contacto.html", "Contacto")]
+TABS = [("race.html", "Race for the Cure"), ("gala.html", "Pink Gala")]
 
 def header(active):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    cur = lambda h: ' aria-current="page"' if h == active else ""
+    links = "".join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
+    tabs = "".join(f'<a class="nav__tab nav__tab--{h.split(".")[0]}" href="{h}"{cur(h)}>{t}</a>' for h, t in TABS)
+    mlinks = tabs + links + f'<a href="eventos.html"{cur("eventos.html")}>Eventos y Pink Day</a>'
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <div class="topbar"><div class="wrap">
   <div class="topbar__info">
@@ -81,7 +84,7 @@ def header(active):
 </div></div>
 <header class="header"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Susan G. Komen Puerto Rico — inicio"><img src="img/site/logo-dark.png" alt="Susan G. Komen Puerto Rico" width="640" height="306"></a>
-  <nav class="nav" aria-label="Principal">{links}</nav>
+  <nav class="nav" aria-label="Principal"><span class="nav__tabs">{tabs}</span>{links}</nav>
   <div class="header__cta">
     <a class="btn btn--sm" href="{DONAR}" target="_blank" rel="noopener">{{{{i:heart}}}}Dona ahora</a>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">{{{{i:menu}}}}</button>
@@ -89,7 +92,7 @@ def header(active):
 </div></header>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="mnav__top"><img src="img/site/logo-light.png" alt="Susan G. Komen Puerto Rico" width="640" height="306"><button class="mnav__close" aria-label="Cerrar menú">{{{{i:close}}}}</button></div>
-  <nav aria-label="Móvil"><a href="index.html"{" aria-current=\"page\"" if active == "index.html" else ""}>Inicio</a>{links}</nav>
+  <nav aria-label="Móvil"><a href="index.html"{cur("index.html")}>Inicio</a>{mlinks}</nav>
   <a class="btn" href="{DONAR}" target="_blank" rel="noopener">{{{{i:heart}}}}Dona ahora</a>
 </div>
 <main id="main">'''
@@ -122,9 +125,9 @@ FOOTER = f'''</main>
       <li><a href="sobrevivientes.html">Sobrevivientes</a></li>
       <li><a href="{PLAN_CUIDADO}" target="_blank" rel="noopener">Plan de cuidado (PDF)</a></li></ul></div>
     <div><h4>Participa</h4><ul>
-      <li><a href="eventos.html#race">Race for the Cure®</a></li>
+      <li><a href="race.html">Race for the Cure®</a></li>
       <li><a href="eventos.html#pinkday">Pink Day</a></li>
-      <li><a href="eventos.html#gala">Pink Gala</a></li>
+      <li><a href="gala.html">Pink Gala</a></li>
       <li><a href="involucrate.html#voluntarios">Voluntariado</a></li>
       <li><a href="{TIENDA}" target="_blank" rel="noopener">Tienda online</a></li></ul></div>
   </div>
@@ -263,12 +266,12 @@ home = f'''
 <section class="section section--rosa"><div class="wrap">
   <div class="shead reveal"><div><p class="kicker">Eventos</p><h2>Celebramos la vida en grande.</h2></div><a class="link-arrow" href="eventos.html">Todos los eventos {{{{i:arrow}}}}</a></div>
   <div class="cards">
-    <a class="card reveal" href="eventos.html#race"><div class="card__media"><img src="img/photos/r25-aerea.jpg" alt="Vista aérea de la avenida llena de participantes del Race for the Cure" loading="lazy"></div>
+    <a class="card reveal" href="race.html"><div class="card__media"><img src="img/photos/r25-aerea.jpg" alt="Vista aérea de la avenida llena de participantes del Race for the Cure" loading="lazy"></div>
       <div class="card__body"><span class="chip">{{{{i:run}}}}Gracias por correr con nosotras</span><h3>Race for the Cure® 2026</h3><p>“En cada paso, juntos por ti.” Miles celebramos a las sobrevivientes en el Coliseo José Miguel Agrelot.</p><span class="link-arrow">Ver resultados {{{{i:arrow}}}}</span></div></a>
     <a class="card reveal reveal-d1" href="eventos.html#pinkday"><div class="card__media"><img src="img/photos/pinkday-guardia.jpg" alt="Grupo con camisetas del Pink Day" loading="lazy"></div>
       <div class="card__body"><span class="chip">{{{{i:ribbon}}}}Empresas y escuelas</span><h3>Pink Day</h3><p>Tu oficina, escuela o agencia se viste de rosa para educar y recaudar fondos.</p><span class="link-arrow">Únete al Pink Day {{{{i:arrow}}}}</span></div></a>
-    <a class="card reveal reveal-d2" href="eventos.html#gala"><div class="card__media"><img src="img/photos/gala26-escalera.jpg" alt="Entrada decorada de la Pink Gala 2026" loading="lazy"></div>
-      <div class="card__body"><span class="chip">{{{{i:gift}}}}Gala anual</span><h3>Pink Gala</h3><p>Nuestra noche más elegante del año. En 2026 viajamos a “Las Mil y Una Noches”.</p><span class="link-arrow">Ver memorias {{{{i:arrow}}}}</span></div></a>
+    <a class="card reveal reveal-d2" href="gala.html"><div class="card__media"><img src="img/photos/gala26-escalera.jpg" alt="Entrada decorada de la Pink Gala 2026" loading="lazy"></div>
+      <div class="card__body"><span class="chip">{{{{i:gift}}}}Boletos disponibles</span><h3>Pink Gala</h3><p>Nuestra noche más elegante del año. En 2026 viajamos a “Las Mil y Una Noches”.</p><span class="link-arrow">Compra tu boleto {{{{i:arrow}}}}</span></div></a>
   </div>
 </div></section>
 
@@ -558,8 +561,21 @@ sobrev = f'''
 page("sobrevivientes.html", "Sobrevivientes", "Recursos para sobrevivientes de cáncer de seno y co-sobrevivientes en Puerto Rico: diagnóstico, tratamiento, linfedema y plan de cuidado.", sobrev)
 
 # =====================================================================
-# EVENTOS
+# EVENTOS (resumen + Pink Day), RACE FOR THE CURE y PINK GALA
 # =====================================================================
+# Pago de boletos de la Pink Gala: pega aquí los enlaces de pago (Stripe Payment Links).
+# Mientras estén vacíos, el botón abre un email a info@komenpr.org para reservar.
+GALA_PRECIO = 1000
+GALA_LINK_BOLETO = ""   # ej. https://buy.stripe.com/xxxx  (boleto individual, cantidad ajustable)
+GALA_LINK_MESA = ""     # ej. https://buy.stripe.com/yyyy  (mesa de 10)
+GALA_EDICION = "Pink Gala 2027"
+GALA_FECHA = "Fecha y lugar por anunciar"
+
+def gala_buy(link, subject):
+    if link:
+        return f'href="{link}" target="_blank" rel="noopener"'
+    return f'href="mailto:info@komenpr.org?subject={subject.replace(" ", "%20")}"'
+
 gala_gallery = gallery([
   ("gala26-pareja", "Invitados en la Pink Gala 2026"),
   ("gala-coral", "Invitada en vestido coral"),
@@ -584,6 +600,7 @@ race_gallery = gallery([
   ("r25-arco", "Grupo celebrando bajo el arco de caminantes"),
 ], ["m-a", "m-b", "m-c", "m-e", "m-e", "m-d", "m-f", "m-e", "m-e"])
 
+# ---------- EVENTOS ----------
 eventos = f'''
 <section class="phero phero--img">
   <div class="phero__bg"><img src="img/photos/r25-aerea.jpg" alt=""></div>
@@ -592,27 +609,18 @@ eventos = f'''
   <p class="lead">Nuestros eventos recaudan fondos para programas en la Isla y, sobre todo, celebran a las sobrevivientes.</p></div>
 </section>
 
-<section class="section section--negro" id="race"><div class="wrap two two--center">
-  <div class="reveal"><p class="kicker">Race for the Cure®</p><h2>El 5K más grande de Puerto Rico.</h2>
-    <p class="lead">Más que una carrera competitiva, es un evento donde se celebra la vida. Cada participante corre o camina “En honor a” un ser querido que lucha contra la enfermedad, o “En memoria de” alguien que terminó su batalla.</p>
-    <ul class="list-check" style="margin:28px 0">
-      <li>2026: domingo 4 de octubre, Coliseo de Puerto Rico José Miguel Agrelot</li>
-      <li>Lema 2026: “En cada paso, juntos por ti”</li>
-      <li>Madrina 2026: la periodista Aixa Vázquez</li>
-    </ul>
-    <div class="btn-row"><a class="btn" href="{{{{RESULTADOS}}}}" target="_blank" rel="noopener">Resultados {{{{i:arrow}}}}</a><a class="btn btn--ghost-white" href="https://komenpr.org/race-for-the-cure-2021/salon-de-la-fama/" target="_blank" rel="noopener">Salón de la Fama</a></div>
+<section class="section"><div class="wrap">
+  <div class="cards">
+    <a class="card reveal" href="race.html"><div class="card__media"><img src="img/photos/r25-multitud.jpg" alt="Sobrevivientes celebrando en el Race for the Cure" loading="lazy"></div>
+      <div class="card__body"><span class="chip">{{{{i:run}}}}Octubre</span><h3>Race for the Cure®</h3><p>El 5K más grande de Puerto Rico, dedicado a las sobrevivientes.</p><span class="link-arrow">Ver el Race {{{{i:arrow}}}}</span></div></a>
+    <a class="card reveal reveal-d1" href="#pinkday"><div class="card__media"><img src="img/photos/pinkday-guardia.jpg" alt="Grupo con camisetas del Pink Day" loading="lazy"></div>
+      <div class="card__body"><span class="chip">{{{{i:ribbon}}}}Empresas y escuelas</span><h3>Pink Day</h3><p>Tu oficina, escuela o agencia se viste de rosa por un día.</p><span class="link-arrow">Únete al Pink Day {{{{i:arrow}}}}</span></div></a>
+    <a class="card reveal reveal-d2" href="gala.html"><div class="card__media"><img src="img/photos/gala26-escalera.jpg" alt="Entrada decorada de la Pink Gala 2026" loading="lazy"></div>
+      <div class="card__body"><span class="chip">{{{{i:gift}}}}Boletos disponibles</span><h3>Pink Gala</h3><p>Nuestra noche más elegante del año. Compra tu boleto en línea.</p><span class="link-arrow">Ir a la Pink Gala {{{{i:arrow}}}}</span></div></a>
   </div>
-  <div class="reveal reveal-d1" style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden">
-    <img src="img/photos/r25-multitud.jpg" alt="Sobrevivientes celebrando en el Coliseo de Puerto Rico" loading="lazy" style="width:100%;height:100%;object-fit:cover">
-    <span class="chip chip--dark" style="position:absolute;left:18px;bottom:18px">{{{{i:calendar}}}}Race 2027 · Fecha por anunciar</span>
-  </div>
-</div>
-<div class="wrap" style="margin-top:clamp(56px,7vw,96px)">
-  <div class="reveal">{race_gallery}</div>
-  <p class="photo-credit">Fotos: Race for the Cure 2025 (Susan G. Komen Puerto Rico) y ediciones anteriores (Alberto Bartolomei).</p>
 </div></section>
 
-<section class="section" id="pinkday"><div class="wrap two two--center">
+<section class="section section--rosa" id="pinkday"><div class="wrap two two--center">
   <div class="stack-imgs reveal">
     <div class="img-round"><img src="img/photos/pinkday-grupo-2.jpg" alt="Empleados de Deco Centro en el Pink Day" loading="lazy"></div>
     <div class="img-round"><img src="img/photos/pinkday-amigas.jpg" alt="Participantes del Pink Day" loading="lazy"></div>
@@ -628,14 +636,155 @@ eventos = f'''
     <div class="btn-row"><a class="btn" href="{{{{PINKDAY_SHOP}}}}" target="_blank" rel="noopener">Tienda Pink Day {{{{i:arrow}}}}</a><a class="btn btn--ghost" href="mailto:pinkday@komenpr.org">pinkday@komenpr.org</a></div>
   </div>
 </div></section>
-
-<section class="section section--rosa" id="gala"><div class="wrap">
-  <div class="shead reveal"><div><p class="kicker">Pink Gala</p><h2>Una noche para recordar.</h2><p class="lead">Desde “The Secret Garden” (2024) y “Pearls of Hope” (2025) hasta “Las Mil y Una Noches” (2026), la Pink Gala reúne a la comunidad en nuestra noche más elegante del año.</p></div>
-  <a class="link-arrow" href="https://komenpr.org/pink-gala/" target="_blank" rel="noopener">Boletos y detalles {{{{i:arrow}}}}</a></div>
-  <div class="reveal">{gala_gallery}</div>
-</div></section>
 '''
 page("eventos.html", "Eventos", "Race for the Cure, Pink Day y Pink Gala: los eventos de Susan G. Komen Puerto Rico que celebran a las sobrevivientes y recaudan fondos para la Isla.", eventos)
+
+# ---------- RACE FOR THE CURE ----------
+race = f'''
+<section class="phero phero--img">
+  <div class="phero__bg"><img src="img/photos/r25-aerea.jpg" alt=""></div>
+  <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / <a href="eventos.html">Eventos</a> / <span>Race for the Cure</span></nav>
+  <p class="kicker">Race for the Cure®</p><h1>El 5K más grande de Puerto Rico.</h1>
+  <p class="lead">Más que una carrera, es una celebración de la vida y un homenaje a las sobrevivientes de cáncer de seno.</p>
+  <div class="btn-row" style="margin-top:28px"><a class="btn" href="{{{{RESULTADOS}}}}" target="_blank" rel="noopener">Resultados {{{{i:arrow}}}}</a><a class="btn btn--ghost-white" href="#galeria-race">Ver fotos</a></div></div>
+</section>
+
+<section class="section"><div class="wrap two two--center">
+  <div class="reveal"><p class="kicker">Race 2026</p><h2>En cada paso, juntos por ti.</h2>
+    <p class="lead">Cada participante corre o camina “En honor a” un ser querido que lucha contra la enfermedad, o “En memoria de” alguien que terminó su batalla. El 100% de lo recaudado se queda en Puerto Rico.</p>
+    <ul class="list-check" style="margin:28px 0">
+      <li>2026: domingo 4 de octubre, Coliseo de Puerto Rico José Miguel Agrelot</li>
+      <li>Lema 2026: “En cada paso, juntos por ti”</li>
+      <li>Madrina 2026: la periodista Aixa Vázquez</li>
+      <li>Récord de asistencia: ¡gracias, Puerto Rico!</li>
+    </ul>
+    <div class="btn-row"><a class="btn btn--dark" href="https://komenpr.org/race-for-the-cure-2021/salon-de-la-fama/" target="_blank" rel="noopener">Salón de la Fama {{{{i:arrow}}}}</a></div>
+  </div>
+  <div class="reveal reveal-d1" style="position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden">
+    <img src="img/photos/r25-multitud.jpg" alt="Sobrevivientes celebrando en el Coliseo de Puerto Rico" loading="lazy" style="width:100%;height:100%;object-fit:cover">
+    <span class="chip chip--dark" style="position:absolute;left:18px;bottom:18px">{{{{i:calendar}}}}Race 2027 · Fecha por anunciar</span>
+  </div>
+</div></section>
+
+<section class="section section--negro"><div class="wrap">
+  <div class="shead reveal"><div><p class="kicker">Cómo participar</p><h2>Tu paso cuenta.</h2></div></div>
+  <div class="pillars">
+    <div class="pillar reveal"><h3>Inscríbete</h3><p>Corre o camina el 5K, solo, en familia o con tu equipo de trabajo.</p></div>
+    <div class="pillar reveal reveal-d1"><h3>Dedica tu paso</h3><p>Participa “En honor a” o “En memoria de” alguien especial.</p></div>
+    <div class="pillar reveal reveal-d2"><h3>Celebra a las sobrevivientes</h3><p>Acompaña el desfile de sobrevivientes, el momento más emotivo del día.</p></div>
+    <div class="pillar reveal reveal-d3"><h3>Sé voluntario</h3><p>Ayuda en inscripción, hidratación y logística del evento.</p></div>
+  </div>
+  <div class="btn-row" style="margin-top:36px"><a class="btn" href="{{{{REGISTRO}}}}" target="_blank" rel="noopener">Registro de sobrevivientes {{{{i:arrow}}}}</a><a class="btn btn--ghost-white" href="involucrate.html#voluntarios">Quiero ser voluntario</a></div>
+</div></section>
+
+<section class="section" id="galeria-race"><div class="wrap">
+  <div class="shead reveal"><div><p class="kicker">Momentos</p><h2>Así se vive el Race.</h2></div></div>
+  <div class="reveal">{race_gallery}</div>
+  <p class="photo-credit">Fotos: Race for the Cure 2025 (Susan G. Komen Puerto Rico) y ediciones anteriores (Alberto Bartolomei).</p>
+</div></section>
+'''
+page("race.html", "Race for the Cure", "Race for the Cure® de Susan G. Komen Puerto Rico: el 5K más grande de la Isla, dedicado a las sobrevivientes de cáncer de seno.", race)
+
+# ---------- PINK GALA ----------
+mesa = GALA_PRECIO * 10
+gala = f'''
+<section class="phero phero--img gala-hero">
+  <div class="phero__bg"><img src="img/photos/gala26-escalera.jpg" alt=""></div>
+  <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / <a href="eventos.html">Eventos</a> / <span>Pink Gala</span></nav>
+  <p class="kicker">Pink Gala · {GALA_EDICION}</p><h1>Una noche en rosa que salva vidas.</h1>
+  <p class="lead">La noche más elegante de Susan G. Komen Puerto Rico. Cada boleto financia mamografías, tratamiento y apoyo para pacientes en toda la Isla.</p>
+  <div class="btn-row" style="margin-top:28px"><a class="btn" href="#boletos">{{{{i:gift}}}}Compra tu boleto</a><a class="btn btn--ghost-white" href="#memorias">Ver memorias</a></div></div>
+</section>
+
+<section class="section"><div class="wrap two two--center">
+  <div class="reveal"><p class="kicker">La gala</p><h2>Glamour con propósito.</h2>
+    <p class="lead">Cada año, la Pink Gala reúne a líderes, artistas, sobrevivientes y amigos de Komen en una noche temática inolvidable. Detrás de cada vestido, cada brindis y cada aplauso hay una mujer que recibe la ayuda que necesita.</p>
+    <ul class="list-check" style="margin:28px 0">
+      <li>El 100% de los fondos se queda en Puerto Rico</li>
+      <li>Apoya cernimiento, diagnóstico y tratamiento sin costo</li>
+      <li>Honra a las sobrevivientes y a quienes las acompañan</li>
+    </ul>
+  </div>
+  <div class="stack-imgs reveal reveal-d1">
+    <div class="img-round"><img src="img/photos/gala-floral.jpg" alt="Invitada con vestido floral en el pasillo rosado de la gala" loading="lazy"></div>
+    <div class="img-round"><img src="img/photos/gala-lampara.jpg" alt="Decoración con lámpara y flores de la Pink Gala" loading="lazy"></div>
+    <div class="img-round"><img src="img/photos/gala26-entrevista.jpg" alt="Entrevista en la alfombra de la Pink Gala 2026" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="section section--negro"><div class="wrap">
+  <div class="shead reveal"><div><p class="kicker">Ediciones</p><h2>Cada año, un mundo nuevo.</h2></div></div>
+  <div class="editions">
+    <div class="edition reveal"><div class="edition__img"><img src="img/photos/gala-flores.jpg" alt="Centro de mesa floral de The Secret Garden" loading="lazy"></div><b>2024</b><h3>The Secret Garden</h3><p>Un jardín secreto de flores, verdor y luz rosa.</p></div>
+    <div class="edition reveal reveal-d1"><div class="edition__img"><img src="img/photos/gala-perlas.jpg" alt="Arreglo de rosas y perlas de Pearls of Hope" loading="lazy"></div><b>2025</b><h3>Pearls of Hope</h3><p>Perlas, plata y rosa para celebrar la esperanza.</p></div>
+    <div class="edition reveal reveal-d2"><div class="edition__img"><img src="img/photos/gala26-dupla.jpg" alt="Invitados en la alfombra de Las Mil y Una Noches" loading="lazy"></div><b>2026</b><h3>Las Mil y Una Noches</h3><p>Una noche árabe de colores, lámparas y magia.</p></div>
+    <div class="edition edition--next reveal reveal-d3"><div class="edition__img edition__img--next"><span>2027</span>{{{{rings::#E776AD:#ffffff}}}}</div><b>Próxima</b><h3>{GALA_EDICION}</h3><p>{GALA_FECHA}. Asegura tu lugar desde ahora.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="shead reveal"><div><p class="kicker">La experiencia</p><h2>Lo que vives esa noche.</h2></div></div>
+  <div class="pillars">
+    <div class="pillar reveal"><h3>Alfombra rosa</h3><p>Fotos, entrevistas y bienvenida con el tema de la noche.</p></div>
+    <div class="pillar reveal reveal-d1"><h3>Cena de gala</h3><p>Mesas decoradas a la altura de cada edición.</p></div>
+    <div class="pillar reveal reveal-d2"><h3>Entretenimiento</h3><p>Música en vivo y artistas sobre el escenario.</p></div>
+    <div class="pillar reveal reveal-d3"><h3>Impacto real</h3><p>Tu presencia se convierte en servicios para pacientes en la Isla.</p></div>
+  </div>
+</div></section>
+
+<section class="section section--rosa" id="memorias"><div class="wrap">
+  <div class="shead reveal"><div><p class="kicker">Memorias</p><h2>Noches para recordar.</h2></div>
+  <a class="link-arrow" href="https://facebook.com/komenpr" target="_blank" rel="noopener">Más fotos en Facebook {{{{i:arrow}}}}</a></div>
+  <div class="reveal">{gala_gallery}</div>
+</div></section>
+
+<section class="section section--negro tickets" id="boletos"><div class="wrap">
+  {{{{rings:tickets__rings:#C70772:#E776AD}}}}
+  <div class="tickets__head reveal">
+    <p class="kicker">Boletos · {GALA_EDICION}</p>
+    <h2>Compra tu boleto aquí.</h2>
+    <p class="lead">{GALA_FECHA}. Escoge tu boleto y paga en línea de forma segura.</p>
+  </div>
+  <div class="tickets__grid">
+    <article class="ticket reveal">
+      <span class="chip">{{{{i:gift}}}}Boleto individual</span>
+      <div class="ticket__price"><b>${GALA_PRECIO:,}</b><span>por persona</span></div>
+      <ul class="list-check">
+        <li>Entrada a la {GALA_EDICION}</li>
+        <li>Alfombra rosa, cena y entretenimiento</li>
+        <li>Tu aporte apoya pacientes en Puerto Rico</li>
+      </ul>
+      <a class="btn ticket__btn" {gala_buy(GALA_LINK_BOLETO, "Boletos Pink Gala")}>Comprar boleto {{{{i:arrow}}}}</a>
+    </article>
+    <article class="ticket ticket--featured reveal reveal-d1">
+      <span class="chip chip--dark">{{{{i:users}}}}Mesa completa</span>
+      <div class="ticket__price"><b>${mesa:,}</b><span>mesa de 10 personas</span></div>
+      <ul class="list-check">
+        <li>10 boletos en una misma mesa</li>
+        <li>Ideal para empresas, familias y grupos</li>
+        <li>Reconocimiento como mesa auspiciadora</li>
+      </ul>
+      <a class="btn btn--white ticket__btn" {gala_buy(GALA_LINK_MESA, "Mesa Pink Gala")}>Reservar mesa {{{{i:arrow}}}}</a>
+    </article>
+  </div>
+  <div class="secure reveal">
+    {{{{i:shield}}}}<p><b>Pago seguro.</b> Aceptamos tarjetas de crédito y débito, Apple Pay y Google Pay. Los datos de tu tarjeta se procesan en una página de pago protegida; Susan G. Komen Puerto Rico nunca los ve ni los guarda.</p>
+  </div>
+  <p class="tickets__help">¿Auspicios, preguntas o boletos para un grupo grande? Escríbenos a <a href="mailto:info@komenpr.org">info@komenpr.org</a> o llama al <a href="tel:+17877519096">787-751-9096</a>.</p>
+</div></section>
+
+<section class="section"><div class="wrap two">
+  <div class="reveal"><p class="kicker">Preguntas frecuentes</p><h2>Antes de la gala.</h2></div>
+  <div class="faq reveal reveal-d1">
+    <details><summary>¿Cómo recibo mi boleto?</summary><div>Al completar el pago recibes un recibo por email. El equipo de Komen te contactará con los detalles de la noche y la lista de invitados.</div></details>
+    <details><summary>¿Puedo comprar varios boletos?</summary><div>Sí. En la página de pago puedes escoger la cantidad. Para grupos de 10, reserva una mesa completa.</div></details>
+    <details><summary>¿Cuál es el código de vestimenta?</summary><div>Etiqueta de gala. Cada edición tiene un tema; te lo compartiremos junto con los detalles del evento.</div></details>
+    <details><summary>No puedo asistir, ¿cómo ayudo?</summary><div>Puedes <a href="{{{{DONAR}}}}" target="_blank" rel="noopener">hacer una donación</a> o auspiciar la gala con tu empresa.</div></details>
+  </div>
+</div></section>
+'''
+page("gala.html", "Pink Gala", "Pink Gala de Susan G. Komen Puerto Rico: compra tu boleto para la noche más elegante del año. El 100% de los fondos se queda en Puerto Rico.", gala)
+
 
 # =====================================================================
 # INVOLÚCRATE (donar + voluntarios + banderas)

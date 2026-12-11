@@ -551,3 +551,54 @@ a.info:hover { border-color: var(--accion); }
 
 /* Lazo Komen en la franja rosada */
 .marquee__item .lazo { width: auto; height: 30px; opacity: .95; flex: none; }
+/* ---------- Tabs destacados del menú ---------- */
+.nav__tabs { display: inline-flex; gap: 6px; margin-right: 6px; padding-right: 10px; border-right: 1px solid var(--linea); }
+.nav .nav__tab { border: 1.5px solid var(--accion); color: var(--accion); padding: 8px 14px; }
+.nav .nav__tab:hover, .nav .nav__tab[aria-current="page"] { background: var(--accion); color: #fff; }
+.nav .nav__tab--gala { background: var(--negro); border-color: var(--negro); color: #fff; }
+.nav .nav__tab--gala:hover, .nav .nav__tab--gala[aria-current="page"] { background: var(--accion); border-color: var(--accion); color: #fff; }
+.nav a { padding: 10px 11px; }
+@media (max-width: 1320px) { .topbar__info span:nth-child(3) { display: none; } .nav a { font-size: 14px; padding: 9px 9px; } .header .wrap { gap: 14px; } }
+
+/* ---------- Pink Gala ---------- */
+.editions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.edition { display: flex; flex-direction: column; gap: 6px; }
+.edition__img { aspect-ratio: 3/4; border-radius: 20px; overflow: hidden; margin-bottom: 14px; position: relative; background: var(--accion); }
+.edition__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.edition:hover .edition__img img { transform: scale(1.05); }
+.edition b { font-family: var(--f-display); color: var(--cercania); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.edition h3 { color: #fff; margin: 0; }
+.edition p { color: #BDBDC6; margin: 0; font-size: 15.5px; }
+.edition__img--next { display: grid; place-items: center; }
+.edition__img--next span { position: relative; z-index: 2; font-family: var(--f-display); font-weight: 800; font-size: clamp(56px, 6vw, 84px); letter-spacing: -0.05em; color: #fff; }
+.edition__img--next .rings { width: 140%; left: -20%; top: -10%; opacity: .45; animation: ringsSpin 40s linear infinite; }
+
+.tickets { overflow: hidden; }
+.tickets .wrap { position: relative; }
+.tickets__rings { width: 560px; right: -260px; top: -200px; opacity: .35; }
+.tickets__head { max-width: 760px; margin-bottom: clamp(32px, 5vw, 56px); position: relative; z-index: 2; }
+.tickets__head h2 { font-size: clamp(44px, 7vw, 92px); margin: 0 0 16px; }
+.tickets__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; position: relative; z-index: 2; }
+.ticket { background: #151517; border: 1px solid #2A2A2F; border-radius: 26px; padding: clamp(26px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 22px; }
+.ticket__price b { display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(52px, 6vw, 76px); letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.ticket__price span { color: #BDBDC6; font-size: 15px; }
+.ticket .list-check li { color: #D8D8DE; }
+.ticket__btn { width: 100%; margin-top: auto; min-height: 58px; font-size: 17px; }
+.ticket--featured { background: var(--accion); border-color: var(--accion); }
+.ticket--featured .ticket__price span, .ticket--featured .list-check li { color: rgba(255,255,255,.92); }
+.ticket--featured .list-check li::before { background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C70772' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.secure { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 18px 22px; border-radius: 16px; background: #151517; border: 1px solid #2A2A2F; position: relative; z-index: 2; }
+.secure svg { flex: 0 0 26px; width: 26px; height: 26px; color: var(--cercania); }
+.secure p { margin: 0; color: #C9C9D1; font-size: 15px; }
+.secure b { color: #fff; }
+.tickets__help { margin: 22px 0 0; color: #9C9CA6; font-size: 15px; position: relative; z-index: 2; }
+.tickets__help a { color: var(--cercania); }
+@media (max-width: 1100px) { .nav__tabs { display: none; } .editions { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .tickets__grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .editions { grid-template-columns: 1fr 1fr; gap: 14px; } .edition p { display: none; } .edition h3 { font-size: 18px; } }
+
+/* menú en una sola línea */
+.nav a, .nav .nav__tab { white-space: nowrap; }
+.nav { gap: 2px; }
+@media (max-width: 1240px) { .nav { display: none; } .menu-btn { display: grid; } }
+@media (max-width: 1500px) { .nav a { font-size: 14.5px; padding: 9px 8px; } .nav .nav__tab { padding: 8px 12px; } .nav__tabs { margin-right: 4px; padding-right: 6px; } .header .wrap { gap: 12px; } .brand img { height: 46px; } }
